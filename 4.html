@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Guide & Area Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f8f8f8;
+      color: #333;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    h1, h2, h3 {
+      margin: 0.5rem 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      padding: 20px;
+    }
+    .card h2 {
+      color: #2e7d32;
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+    .result-box {
+      text-align: center;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f0f9f0;
+    }
+    .highlight {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+    .extra-box {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 AgriSmart - Crop Guide & Area Calculator</h1>
+  </header>
+
+  <div class="container">
+
+    <!-- About Section -->
+    <div class="card">
+      <h2>Why FarmGuide?</h2>
+      <p>
+        FarmGuide was built to bridge the gap between traditional farming practices and modern
+        agricultural science. We provide data-driven insights to help farmers maximize productivity 
+        while minimizing resource wastage.
+      </p>
+    </div>
+
+    <!-- Area Calculator -->
+    <div class="card">
+      <h2>Area Calculator</h2>
+      <p>Enter your land area and select a crop to get detailed farming requirements.</p>
+
+      <div class="grid grid-2">
+        <div>
+          <label>Land Area (Acres)</label>
+          <input type="number" id="acres" placeholder="Enter acres you own" min="0" step="0.1">
+        </div>
+        <div>
+          <label>Select Crop</label>
+          <select id="crop">
+            <option value="">Choose a crop</option>
+            <option value="rice">Rice</option>
+            <option value="wheat">Wheat</option>
+            <option value="corn">Corn</option>
+            <option value="cotton">Cotton</option>
+            <option value="sugarcane">Sugarcane</option>
+          </select>
+        </div>
+      </div>
+      <br>
+      <button onclick="calculateRequirements()">Calculate Requirements</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results"></div>
+
+  </div>
+
+  <script>
+    const crops = {
+      rice: { name: "Rice", waterPerAcre: 1500, nitrogen: 80, phosphorus: 40, potassium: 40, yieldPerAcre: 2500 },
+      wheat: { name: "Wheat", waterPerAcre: 800, nitrogen: 60, phosphorus: 30, potassium: 25, yieldPerAcre: 2000 },
+      corn: { name: "Corn", waterPerAcre: 1200, nitrogen: 100, phosphorus: 50, potassium: 60, yieldPerAcre: 3000 },
+      cotton: { name: "Cotton", waterPerAcre: 1000, nitrogen: 70, phosphorus: 35, potassium: 45, yieldPerAcre: 500 },
+      sugarcane: { name: "Sugarcane", waterPerAcre: 2000, nitrogen: 120, phosphorus: 60, potassium: 80, yieldPerAcre: 15000 },
+    };
+
+    function calculateRequirements() {
+      const acres = parseFloat(document.getElementById("acres").value);
+      const cropKey = document.getElementById("crop").value;
+
+      if (!acres || !cropKey) {
+        alert("Please enter valid acres and select a crop.");
+        return;
+      }
+
+      const crop = crops[cropKey];
+      const totalWater = crop.waterPerAcre * acres;
+      const totalNitrogen = crop.nitrogen * acres;
+      const totalPhosphorus = crop.phosphorus * acres;
+      const totalPotassium = crop.potassium * acres;
+      const expectedYield = crop.yieldPerAcre * acres;
+      const totalNPK = totalNitrogen + totalPhosphorus + totalPotassium;
+
+      document.getElementById("results").innerHTML = `
+        <div class="card">
+          <h2>Farming Requirements for ${crop.name}</h2>
+          <p>Based on <b>${acres}</b> acres of land</p>
+          <div class="grid grid-4">
+            <div class="result-box">
+              <h3>Water</h3>
+              <p class="highlight">${totalWater.toLocaleString()}</p>
+              <p>Liters per day</p>
+            </div>
+            <div class="result-box">
+              <h3>Nitrogen</h3>
+              <p class="highlight">${totalNitrogen}</p>
+              <p>kg required</p>
+            </div>
+            <div class="result-box">
+              <h3>Phosphorus</h3>
+              <p class="highlight">${totalPhosphorus}</p>
+              <p>kg required</p>
+            </div>
+            <div class="result-box">
+              <h3>Expected Yield</h3>
+              <p class="highlight">${expectedYield.toLocaleString()}</p>
+              <p>kg per season</p>
+            </div>
+          </div>
+
+          <div class="extra-box">
+            <h3>Additional Fertilizer Requirements</h3>
+            <p>Potassium (K): <b>${totalPotassium} kg</b></p>
+            <p>Total NPK: <b>${totalNPK} kg</b></p>
+            <p>Estimated Value: <b>₹${(expectedYield * 20).toLocaleString()}</b></p>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

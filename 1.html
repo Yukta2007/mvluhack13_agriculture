@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🌱 AgriSmart</h1>
+    <nav>
+      <a href="1.html">Home</a>
+      <a href="2.html">Crop Guide</a>
+      <a href="market.html">Market Rates</a>
+      <a href="diseases.html">Diseases</a>
+      <a href="weather.html">Weather</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <!-- Language Switch -->
+    <select id="language" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="mr">मराठी</option>
+    </select>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2 id="hero-title">Empowering Farmers with Knowledge, Tools & Local Language Support</h2>
+    <button onclick="window.location.href='about.html'">Get Started</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 AgriSmart | <a href="#">Govt Schemes</a> | <a href="contact.html">Contact</a></p>
+  </footer>
+</body>
+</html>

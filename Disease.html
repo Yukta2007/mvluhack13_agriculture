@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmEase - Disease Gallery</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+
+    body {
+      background: #f9fdf9; /* Normal background for the page */
+      color: #333;
+      line-height: 1.6;
+    }
+
+
+    /* Header */
+    header {
+      background: #2d6a4f;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+
+    nav a:hover {
+      color: #d8f3dc;
+    }
+
+
+    nav a.active {
+      border-bottom: 2px solid #d8f3dc;
+    }
+
+
+    /* Banner Image at Top */
+    .banner {
+      width: 100%;
+      height: 300px; /* Adjust height as needed */
+      background: url('image.jpg') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+      border-radius: 0 0 10px 10px;
+      margin-bottom: 2rem;
+    }
+
+
+    /* Section */
+    section {
+      padding: 2rem;
+      max-width: 1100px;
+      margin: auto;
+      background-color: rgba(255, 255, 255, 0.95); /* Overlay for readability */
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+
+    section h2 {
+      color: #2d6a4f;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+
+    section p {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+
+    /* Search Box */
+    #searchBox {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+
+    /* Disease Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+
+    .disease-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+
+    .disease-card:hover {
+      transform: translateY(-5px);
+    }
+
+
+    .disease-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+
+    .disease-info {
+      padding: 1rem;
+      text-align: left;
+    }
+
+
+    .disease-info h3 {
+      color: #2d6a4f;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+
+    .disease-info p {
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      background: #2d6a4f;
+      color: white;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🌱 FarmEase</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="crop-guide.html">Crop Guide</a>
+      <a href="market-rates.html">Market Rates</a>
+      <a href="disease-gallery.html" class="active">Disease Gallery</a>
+    </nav>
+  </header>
+
+
+  <!-- Banner -->
+  <div class="banner">
+    🌱 FarmEase - Crop Disease Gallery
+  </div>
+
+
+  <!-- Disease Gallery Section -->
+  <section>
+    <h2>🦠 Crop Disease Gallery</h2>
+    <p>Identify common crop diseases with images and solutions.</p>
+
+
+    <!-- Search Box -->
+    <input type="text" id="searchBox" placeholder="Search disease by name...">
+
+
+    <div class="gallery" id="diseaseGallery">
+      <!-- Chili -->
+      <div class="disease-card">
+        <img src="c:\Users\yukta\Downloads\chilli.jpg" alt="Chili Disease">
+        <div class="disease-info">
+          <h3>Chili Disease</h3>
+          <p><strong>Plant:</strong> Chili (<em>Capsicum annuum</em>)</p>
+          <p><strong>Size:</strong> 30–100 cm, bushy plant</p>
+          <p><strong>Symptoms:</strong> Leaf curl, yellowing, fruit rot due to pests or fungal infections</p>
+          <p><strong>Solution:</strong> Use insecticides for pests, fungicides for blight, maintain proper spacing and balanced fertilization</p>
+        </div>
+      </div>
+
+
+      <!-- Tomato -->
+      <div class="disease-card">
+        <img src="c:\Users\yukta\Downloads\tomato.jpg" alt="Tomato Disease">
+        <div class="disease-info">
+          <h3>Tomato Disease</h3>
+          <p><strong>Plant:</strong> Tomato (<em>Solanum lycopersicum</em>)</p>
+          <p><strong>Size:</strong> 50–150 cm, bushy or vine-like</p>
+          <p><strong>Symptoms:</strong> Brown or white spots on leaves, fruit cracking</p>
+          <p><strong>Solution:</strong> Use resistant varieties, apply fungicides, water consistently, and mulch</p>
+        </div>
+      </div>
+
+
+      <!-- Papaya -->
+      <div class="disease-card">
+        <img src="c:\Users\yukta\Downloads\papaya.jpg" alt="Papaya Disease">
+        <div class="disease-info">
+          <h3>Papaya Disease</h3>
+          <p><strong>Plant:</strong> Papaya (<em>Carica papaya</em>)</p>
+          <p><strong>Size:</strong> 2–10 m, single-stem tall plant</p>
+          <p><strong>Symptoms:</strong> Mosaic leaves (virus), powdery mildew, premature fruit drop</p>
+          <p><strong>Solution:</strong> Use virus-free seedlings, spray neem oil or sulfur, provide balanced fertilizers</p>
+        </div>
+      </div>
+
+
+      <!-- Soybean -->
+      <div class="disease-card">
+        <img src="c:\Users\yukta\Downloads\Soybeans.jpg" alt="Soybean Disease">
+        <div class="disease-info">
+          <h3>Soybean Disease</h3>
+          <p><strong>Plant:</strong> Soybean (<em>Glycine max</em>)</p>
+          <p><strong>Size:</strong> 30–100 cm, bushy with multiple branches</p>
+          <p><strong>Symptoms:</strong> Yellowing leaves, leaf spots, stem rot</p>
+          <p><strong>Solution:</strong> Apply fungicides, use rhizobium biofertilizer, practice crop rotation, avoid waterlogging</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FarmEase | Helping Farmers Grow Smarter 🌾</p>
+  </footer>
+
+
+  <!-- JS for Search -->
+  <script>
+    const searchBox = document.getElementById('searchBox');
+    const gallery = document.getElementById('diseaseGallery');
+    const cards = gallery.getElementsByClassName('disease-card');
+
+
+    searchBox.addEventListener('keyup', function() {
+      const query = this.value.toLowerCase();
+      Array.from(cards).forEach(card => {
+        const diseaseName = card.querySelector('h3').innerText.toLowerCase();
+        if(diseaseName.includes(query)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+

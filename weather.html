@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmEase - Weather</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: #f0fdf4;
+      color: #333;
+    }
+
+    header {
+      background: #2d6a4f;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a.active {
+      border-bottom: 2px solid #d8f3dc;
+    }
+
+    section {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    section h2 {
+      color: #2d6a4f;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box input {
+      padding: 0.5rem;
+      width: 60%;
+      border: 1px solid #aaa;
+      border-radius: 5px 0 0 5px;
+      outline: none;
+    }
+
+    .search-box button {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: #2d6a4f;
+      color: white;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+    }
+
+    .weather-result {
+      margin-top: 1rem;
+    }
+
+    .weather-result img {
+      width: 80px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #2d6a4f;
+      color: white;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🌱 FarmEase</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="crop-guide.html">Crop Guide</a>
+      <a href="market-rates.html">Market Rates</a>
+      <a href="disease-gallery.html">Disease Gallery</a>
+      <a href="weather.html" class="active">Weather</a>
+    </nav>
+  </header>
+
+  <!-- Weather Section -->
+  <section>
+    <h2>🌤️ Weather Forecast</h2>
+    <p>Enter your city or village name to check the latest weather conditions.</p>
+
+    <div class="search-box">
+      <input type="text" id="city" placeholder="Enter city name...">
+      <button onclick="getWeather()">Search</button>
+    </div>
+
+    <div class="weather-result" id="weatherResult">
+      <!-- Weather data will appear here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FarmEase | Helping Farmers Grow Smarter 🌾</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const apiKey = "YOUR_API_KEY_HERE"; // 🔑 Replace this with your OpenWeatherMap API key
+
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+      const resultDiv = document.getElementById("weatherResult");
+
+      if (city === "") {
+        resultDiv.innerHTML = "<p style='color:red;'>Please enter a city name.</p>";
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
+        );
+        const data = await response.json();
+
+        if (data.cod === "404") {
+          resultDiv.innerHTML = "<p style='color:red;'>City not found. Try again.</p>";
+          return;
+        }
+
+        const weatherHTML = `
+          <h3>${data.name}, ${data.sys.country}</h3>
+          <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png" alt="Weather Icon">
+          <p><strong>${data.weather[0].main}</strong> - ${data.weather[0].description}</p>
+          <p>🌡️ Temperature: ${data.main.temp}°C</p>
+          <p>💧 Humidity: ${data.main.humidity}%</p>
+          <p>🌬️ Wind Speed: ${data.wind.speed} m/s</p>
+        `;
+
+        resultDiv.innerHTML = weatherHTML;
+      } catch (error) {
+        resultDiv.innerHTML = "<p style='color:red;'>Error fetching data.</p>";
+      }
+    }
+  </script>
+</body>
+</html>

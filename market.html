@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmEase - Market Rates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>FarmEase</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="crop-guide.html">Crop Guide</a>
+      <a href="market-rates.html" class="active">Market Rates</a>
+    </nav>
+  </header>
+
+  <!-- Market Rates Section -->
+  <section>
+    <h2>Market Rates</h2>
+    <p>Check the latest mandi rates for different crops across markets.</p>
+
+    <!-- Filter Dropdown -->
+    <div class="filter-box">
+      <label for="market">Choose Market:</label>
+      <select id="market" onchange="filterMarket()">
+        <option value="all">All</option>
+        <option value="pune">Pune</option>
+        <option value="nashik">Nashik</option>
+        <option value="nagpur">Nagpur</option>
+      </select>
+    </div>
+
+    <!-- Market Table -->
+    <table id="marketTable">
+      <tr>
+        <th>Crop</th>
+        <th>Price (per quintal)</th>
+        <th>Market</th>
+      </tr>
+      <tr>
+        <td>Wheat</td>
+        <td>₹2100</td>
+        <td>Pune</td>
+      </tr>
+      <tr>
+        <td>Maize</td>
+        <td>₹1800</td>
+        <td>Nashik</td>
+      </tr>
+      <tr>
+        <td>Soybean</td>
+        <td>₹4200</td>
+        <td>Nagpur</td>
+      </tr>
+      <tr>
+        <td>Cotton</td>
+        <td>₹6200</td>
+        <td>Pune</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FarmEase | Helping Farmers Grow Smarter 🌾</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function filterMarket() {
+      const dropdown = document.getElementById("market");
+      const selected = dropdown.value.toLowerCase();
+      const table = document.getElementById("marketTable");
+      const rows = table.getElementsByTagName("tr");
+
+      for (let i = 1; i < rows.length; i++) { // skip header row
+        const marketCell = rows[i].getElementsByTagName("td")[2];
+        if (marketCell) {
+          const market = marketCell.textContent.toLowerCase();
+          if (selected === "all" || market === selected) {
+            rows[i].style.display = "";
+          } else {
+            rows[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

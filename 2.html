@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AgriSmart - Crop Guide</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>🌱 AgriSmart</h1>
+    <nav>
+      <a href="1.html">Home</a>
+      <a href="2.html">Crop Guide</a>
+      <a href="market.html">Market Rates</a>
+      <a href="diseases.html">Diseases</a>
+      <a href="weather.html">Weather</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <select id="language" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="mr">मराठी</option>
+    </select>
+  </header>
+
+  <section>
+    <h2>About Us</h2>
+    <p>This website helps farmers with crop guidance, market rates, diseases info, and weather updates.</p>
+  </section>
+
+  <section>
+    <h2>Crop Guide & Area Calculator</h2>
+    <label>Enter Farm Size (in acres):</label>
+    <input type="number" id="farmSize" placeholder="e.g. 5">
+    
+    <label>Select Soil Type:</label>
+    <select id="soilType">
+      <option value="black">Black Soil</option>
+      <option value="red">Red Soil</option>
+      <option value="alluvial">Alluvial Soil</option>
+    </select>
+    
+    <button onclick="calculateCrop()">Calculate</button>
+    
+    <div id="result"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 AgriSmart | <a href="#">Govt Schemes</a> | <a href="contact.html">Contact</a></p>
+  </footer>
+</body>
+</html>
